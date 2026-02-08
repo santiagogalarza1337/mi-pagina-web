@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Página Web</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- FONDO APPLE -->
+  <div class="apple-bg">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+
+  <canvas id="particles"></canvas>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <h2 class="logo">MiWeb</h2>
+
+    <nav class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <button class="theme-btn" id="themeBtn">🌙</button>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero reveal">
+    <h1>Bienvenido 🚀</h1>
+    <p>
+      Página moderna con fondo estilo Apple, partículas, modo claro/oscuro,
+      animaciones y secciones completas.
+    </p>
+
+    <button class="btn" onclick="location.href='#servicios'">Ver servicios</button>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="section reveal">
+    <h2>Servicios</h2>
+    <p>Acá podés mostrar lo que ofrecés.</p>
+
+    <div class="cards">
+      <div class="card reveal">
+        <h3>Servicio 1</h3>
+        <p>Descripción del servicio.</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Servicio 2</h3>
+        <p>Descripción del servicio.</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Servicio 3</h3>
+        <p>Descripción del servicio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos" class="section reveal">
+    <h2>Proyectos</h2>
+    <p>Algunos trabajos o ideas que hiciste.</p>
+
+    <div class="cards">
+
+      <div class="project-card reveal">
+        <img src="https://picsum.photos/500/300?random=1" alt="Proyecto 1">
+        <div class="project-info">
+          <h3>Proyecto 1</h3>
+          <p>Descripción breve del proyecto.</p>
+          <a href="#" class="project-link">Ver más</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <img src="https://picsum.photos/500/300?random=2" alt="Proyecto 2">
+        <div class="project-info">
+          <h3>Proyecto 2</h3>
+          <p>Descripción breve del proyecto.</p>
+          <a href="#" class="project-link">Ver más</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <img src="https://picsum.photos/500/300?random=3" alt="Proyecto 3">
+        <div class="project-info">
+          <h3>Proyecto 3</h3>
+          <p>Descripción breve del proyecto.</p>
+          <a href="#" class="project-link">Ver más</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOBRE MI -->
+  <section id="sobre-mi" class="section reveal">
+    <h2>Sobre mí</h2>
+    <p>
+      Acá podés escribir quién sos, qué haces, tu experiencia y tus objetivos.
+    </p>
+
+    <button class="btn" onclick="location.href='#contacto'">Contactame</button>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section reveal">
+    <h2>Contacto</h2>
+    <p>Podés mandarme un mensaje desde acá:</p>
+
+    <!-- FORMULARIO -->
+    <form class="formulario reveal" action="https://formspree.io/f/TU_LINK_AQUI" method="POST">
+      <input type="text" name="nombre" placeholder="Tu nombre" required />
+      <input type="email" name="email" placeholder="Tu email" required />
+      <textarea name="mensaje" placeholder="Tu mensaje..." required></textarea>
+
+      <button class="btn" type="submit">Enviar</button>
+    </form>
+
+    <p class="nota reveal">
+      *Para que funcione el mail, reemplazá TU_LINK_AQUI con tu link de Formspree.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer reveal">
+    <p>© 2026 - MiWeb | Hecho con estilo 😎</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // ==========================
+    // MODO OSCURO / CLARO
+    // ==========================
+    const themeBtn = document.getElementById("themeBtn");
+    let particleColor = "rgba(255,255,255,0.6)";
+
+    function setTheme(theme) {
+      document.body.setAttribute("data-theme", theme);
+      localStorage.setItem("theme", theme);
+
+      themeBtn.textContent = theme === "light" ? "☀️" : "🌙";
+
+      particleColor = theme === "light"
+        ? "rgba(0,0,0,0.25)"
+        : "rgba(255,255,255,0.6)";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const currentTheme = document.body.getAttribute("data-theme");
+      setTheme(currentTheme === "light" ? "dark" : "light");
+    });
+
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) {
+      setTheme(savedTheme);
+    } else {
+      setTheme("dark");
+    }
+
+    // ==========================
+    // ANIMACIONES SCROLL
+    // ==========================
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+      reveals.forEach((element) => {
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
+        const visiblePoint = 120;
+
+        if (elementTop < windowHeight - visiblePoint) {
+          element.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    // ==========================
+    // PARTICULAS CANVAS
+    // ==========================
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+
+    let particles = [];
+    const particleCount = 70;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function createParticles() {
+      particles = [];
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 3 + 1,
+          speedX: (Math.random() - 0.5) * 0.6,
+          speedY: (Math.random() - 0.5) * 0.6
+        });
+      }
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = particleColor;
+        ctx.fill();
+
+        p.x += p.speedX;
+        p.y += p.speedY;
+
+        if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+      });
+
+      requestAnimationFrame(drawParticles);
+    }
+
+    createParticles();
+    drawParticles();
+  </script>
+
+</body>
+</html>
